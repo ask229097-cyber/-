@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kazakh Travel — Pro Version</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a1f3c;
+      --accent:#ffb74d;
+      --card:#0f2a4b;
+      --muted:rgba(255,255,255,0.65);
+      --glass:rgba(255,255,255,0.03);
+      --glass-2:rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+      background:var(--bg);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      padding:28px;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02), transparent 15%),
+        linear-gradient(135deg, rgba(255,255,255,0.01) 0%, rgba(255,255,255,0.00) 50%);
+      background-size: 900px 900px, 1400px 1400px;
+      animation:bgShift 30s linear infinite;
+    }
+    @keyframes bgShift{from{background-position:0 0,0 0}to{background-position:400px 400px, -400px -400px}}
+
+    .container{max-width:1200px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff8a65);display:flex;align-items:center;justify-content:center;color:#081025;font-weight:800;box-shadow:0 8px 30px rgba(255,183,77,0.12)}
+    h1{font-size:20px;margin:0}
+    nav{display:flex;gap:12px}
+    nav button{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:8px 12px;border-radius:10px;cursor:pointer}
+    nav button:hover{color:var(--accent);transform:translateY(-4px);transition:all .25s}
+
+    .hero{display:flex;gap:20px;align-items:center;padding:22px;border-radius:14px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 10px 50px rgba(1,6,20,0.6);margin-bottom:22px;backdrop-filter:blur(4px)}
+    .hero-left{flex:1}
+    .hero h2{color:var(--accent);font-size:24px;margin:0}
+    .hero p{color:var(--muted);margin:8px 0}
+    .search{display:flex;gap:10px;margin-top:12px}
+    .search input,.search select{padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .cta{background:var(--accent);color:#081025;border:none;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:700}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+    .card{border-radius:12px;overflow:hidden;background:linear-gradient(180deg,var(--card),rgba(255,255,255,0.02));box-shadow:0 18px 40px rgba(2,6,23,0.6);transition:transform .36s ease,box-shadow .36s ease,filter .36s}
+    .card:hover{transform:translateY(-10px);filter:brightness(1.03)}
+    .thumb{height:180px;background-size:cover;background-position:center;transition:transform .6s ease}
+    .card:hover .thumb{transform:scale(1.06)}
+    .card-body{padding:14px}
+    .hotel-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .hotel-title h3{font-size:16px;margin:0}
+    .rating{background:var(--glass-2);padding:6px 9px;border-radius:8px;font-weight:700}
+    .meta{font-size:13px;color:var(--muted);margin-top:8px}
+    .card-actions{display:flex;gap:8px;margin-top:12px}
+    .btn{flex:1;padding:10px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+    .btn-primary{background:var(--accent);color:#081025;box-shadow:0 8px 24px rgba(255,183,77,0.14)}
+
+    .reviews{margin-top:12px;border-top:1px dashed rgba(255,255,255,0.03);padding-top:10px}
+    .review{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+    .avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+    .rev-text{font-size:13px;color:var(--muted)}
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:linear-gradient(rgba(1,6,20,0.7),rgba(1,6,20,0.9));display:flex;align-items:center;justify-content:center;z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+    .modal{width:100%;max-width:560px;background:#071a33;border-radius:12px;padding:18px;box-shadow:0 20px 60px rgba(1,7,20,0.8);transform:translateY(30px);transition:transform .25s}
+    .modal.show{transform:translateY(0)}
+    .modal-backdrop.show{opacity:1;pointer-events:auto}
+    .form-row{display:flex;gap:8px;margin-top:8px}
+    .form-row input{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .small{width:120px}
+    footer{margin-top:28px;color:var(--muted);text-align:center;font-size:13px}
+
+    /* little badge animation */
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700;color:var(--muted)}
+    @media (max-width:640px){.hero{flex-direction:column;align-items:flex-start}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">KZ</div>
+        <div>
+          <h1>Qazaq Stays</h1>
+          <div style="color:var(--muted);font-size:13px">Отели, отзывы, бронирование — аккуратно и красиво</div>
+        </div>
+      <nav>
+        <button id="show-hotels">Отели</button>
+        <button id="show-food">Тағамдар</button>
+        <button id="show-more">Контакты</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <h2>Лучшие отели Казахстана — бронируй быстро</h2>
+        <p>Поиск, отзывы и простая форма бронирования. Демо-версия фронтенд — готова интеграция платежей.</p>
+        <div class="search">
+          <input id="search" placeholder="Поиск по отелю или городу" />
+          <select id="region"><option>Весь Казахстан</option><option>Алматы</option><option>Астана</option><option>Бурабай</option></select>
+          <button class="cta" id="clear">Сброс</button>
+        </div>
+      </div>
+      <div style="min-width:240px;text-align:right">
+        <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:12px;">
+          <div class="badge">Популяр</div>
+          <h3 style="margin:10px 0 8px 0">Swissotel Alatau</h3>
+          <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn btn-primary" onclick="openBooking('Swissotel Alatau')">Бронь</button></div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="grid" id="hotels-grid"></section>
+
+      <div id="food-section" style="display:none;margin-top:26px">
+        <h2>Қазақтың ұлттық тағамдары</h2>
+        <p style="color:var(--muted)">Тағамдар тізімі және пікірлер (coming soon)</p>
+      </div>
+    </main>
+
+    <footer>© 2025 Qazaq Stays</footer>
+  </div>
+
+  <!-- modal -->
+  <div id="modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 id="modal-title">Брондау</h3>
+      <p style="color:var(--muted)">Демо-форма — нақты төлем қосылмаған.</p>
+      <div class="form-row">
+        <input id="guest-name" placeholder="Аты-жөні" />
+        <input id="guest-phone" placeholder="Телефон" class="small" />
+      </div>
+      <div class="form-row">
+        <input id="checkin" type="date" />
+        <input id="checkout" type="date" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <button class="btn btn-ghost" onclick="closeModal()">Жабу</button>
+        <button class="btn btn-primary" id="confirm-book">Резервтеу</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== Data: hotels (includes user images for 3 hotels) ======
+    const hotels = [
+      {id:1, name:'Swissotel Alatau', city:'Алматы', price:'₸ 45 000', img:'https://cf.bstatic.com/xdata/images/hotel/max1024x768/753082350.jpg?k=2ad4f8c841c70781de883562f9c28c8efbde1c958703d240686926a485850725&o=&hp=1', rating:4.6, reviews:[{name:'Aida',text:'Тамаша қызмет және орын'}]},
+      {id:2, name:'Hotel Tenir', city:'Алматы', price:'₸ 30 000', img:'https://q-xx.bstatic.com/xdata/images/hotel/max500/294392345.jpg?k=3c5a8b8fa5316acd69002f0fa10b9ea9d90ca912a03492f17cae585d23e79aca&o=', rating:4.2, reviews:[{name:'Diana',text:'Жайлы және тыныш.'}]},
+      {id:3, name:'Zvezdnaya Hotel', city:'Алматы', price:'₸ 12 000', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2RfpzeEwe3Xc1UZI-6TXqSio4MookD48wBg&s', rating:3.9, reviews:[{name:'Erlan',text:'Бағасы қолайлы.'}]},
+      {id:4, name:'InterContinental', city:'Алматы', price:'₸ 70 000', img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/21/7f/b1/9c/caption.jpg?w=900&h=500&s=1', rating:4.8, reviews:[{name:'Yernar',text:'Люкс деңгейі, тамаша орналасуы.'}]},
+      {id:5, name:'Apple Resort', city:'Бурабай', price:'₸ 25 000', img:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1600&q=80', rating:4.5, reviews:[{name:'Aisha',text:'Табиғат аясында демалыс.'}]},
+      {id:6, name:'Qazaq Auyl Eco Hotel', city:'Қостанай', price:'₸ 18 000', img:'data:image/jpeg;base64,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', rating:4.3, reviews:[{name:'Daulet',text:'Ұлттық стиль мен жайлылық үйлесімі.'}]},
+      {id:7, name:'Resident City Hotel', city:'Астана', price:'₸ 15 000', img:'https://strg1.restoran.kz/neofiles/serve-image/5e6b437e2e691800069f4f55/1280x720/q70', rating:4.1, reviews:[{name:'Nurlan',text:'Қаланың орталығы, ыңғайлы орналасу.'}]},
+      {id:8, name:'Аксайское Ущелье Алматы', city:'Алматы', price:'₸ 8 000', img:'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80', rating:4.5, reviews:[{name:'Erlan',text:'Табиғат керемет көрініс!'}]},
+    ];
+
+    // ====== Render ======
+    const grid = document.getElementById('hotels-grid');
+    function renderHotels(list){
+      grid.innerHTML = '';
+      list.forEach(h => {
+        const el = document.createElement('article');
+        el.className = 'card';
+        el.innerHTML = `
+          <div class="thumb" style="background-image:url('${h.img}')"></div>
+          <div class="card-body">
+            <div class="hotel-title"><h3>${h.name}</h3><div class="rating">⭐ ${h.rating}</div></div>
+            <div class="meta">${h.city} • ${h.price}</div>
+            <div class="reviews">
+              ${h.reviews.slice(0,2).map(r=>`<div class="review"><div class="avatar">${r.name[0]}</div><div class="rev-text"><strong>${r.name}</strong> — ${r.text}</div></div>`).join('')}
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-ghost" onclick="openReviews(${h.id})">Отзывы</button>
+              <button class="btn btn-primary" onclick="openBooking('${h.name}')">Бронь</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+    renderHotels(hotels);
+
+    // ====== Search & clear ======
+    document.getElementById('search').addEventListener('input',(e)=>{
+      const q = e.target.value.trim().toLowerCase();
+      renderHotels(hotels.filter(h => h.name.toLowerCase().includes(q) || h.city.toLowerCase().includes(q)));
+    });
+    document.getElementById('clear').addEventListener('click',()=>{
+      document.getElementById('search').value='';
+      renderHotels(hotels);
+    });
+
+    // ====== Modal booking ======
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    function openBooking(name){
+      modal.classList.add('show');
+      modal.querySelector('.modal').classList.add('show');
+      modal.setAttribute('aria-hidden','false');
+      modalTitle.textContent = `Брондау — ${name}`;
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function closeModal(){
+      modal.classList.remove('show');
+      modal.querySelector('.modal').classList.remove('show');
+      modal.setAttribute('aria-hidden','true');
+    }
+    window.openBooking = openBooking; window.closeModal = closeModal;
+
+    document.getElementById('confirm-book').addEventListener('click',()=>{
+      const name = document.getElementById('guest-name').value || 'Қонақ';
+      const phone = document.getElementById('guest-phone').value || '—';
+      const checkin = document.getElementById('checkin').value || '—';
+      const checkout = document.getElementById('checkout').value || '—';
+      alert(`Резерв расталды:\n${name}\nТел: ${phone}\nТүсу: ${checkin}\nШығу: ${checkout}`);
+      closeModal();
+    });
+
+    // ====== Reviews ======
+    function openReviews(id){
+      const hotel = hotels.find(h=>h.id===id);
+      const text = hotel.reviews.map(r=>`${r.name}: ${r.text}`).join('\n');
+      alert(`Отзывы — ${hotel.name}:\n\n${text}`);
+    }
+    window.openReviews = openReviews;
+
+    // ====== Misc nav ======
+    document.getElementById('show-food').addEventListener('click',()=>{document.getElementById('food-section').style.display='block';grid.scrollIntoView({behavior:'smooth'})});
+    document.getElementById('show-hotels').addEventListener('click',()=>{document.getElementById('food-section').style.display='none';grid.scrollIntoView({behavior:'smooth'})});
+    document.addEventListener('keydown',(e)=>{if(e.key==='Escape') closeModal();});
+  </script>
+</body>
+</html>    </div>
+  
+
